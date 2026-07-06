@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="detail-container">
+    <div class="header">
+      <h1>Client Details</h1>
+      <button (click)="goBack()" class="btn btn-secondary">← Back</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <p>Loading client details...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+      <button (click)="loadClient(clientId!)" class="btn btn-secondary" *ngIf="clientId">Retry</button>
+    </div>
+
+    <div *ngIf="!loading && client" class="detail-content">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>ID</label>
+          <p class="value">{{ client.id }}</p>
+        </div>
+        <div class="detail-item">
+          <label>Name</label>
+          <p class="value">{{ client.name }}</p>
+        </div>
+        <div class="detail-item">
+          <label>Email</label>
+          <p class="value">
+            <a href="mailto:{{ client.email }}">{{ client.email }}</a>
+          </p>
+        </div>
+        <div class="detail-item">
+          <label>Account Type</label>
+          <p class="value">
+            <span class="badge" [ngClass]="'badge-' + client.accountType.toLowerCase()">
+              {{ client.accountType === 'SAVINGS' ? 'Savings' : 'Checking' }}
+            </span>
+          </p>
+        </div>
+        <div class="detail-item">
+          <label>Balance</label>
+          <p class="value balance">${{ (client.balance / 100).toFixed(2) }}</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button (click)="editClient()" class="btn btn-warning">Edit</button>
+        <button (click)="deleteClient()" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

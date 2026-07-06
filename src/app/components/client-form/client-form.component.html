@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="form-container">
+    <h1>{{ isEditMode ? 'Edit Client' : 'Create New Client' }}</h1>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <p>Loading...</p>
+    </div>
+
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-control"
+          [class.is-invalid]="name?.invalid && name?.touched"
+          placeholder="Enter client name"
+        >
+        <div *ngIf="name?.invalid && name?.touched" class="invalid-feedback">
+          <span *ngIf="name?.errors?.['required']">Name is required</span>
+          <span *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters</span>
+          <span *ngIf="name?.errors?.['maxlength']">Name cannot exceed 100 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+          [class.is-invalid]="email?.invalid && email?.touched"
+          placeholder="Enter email address"
+        >
+        <div *ngIf="email?.invalid && email?.touched" class="invalid-feedback">
+          <span *ngIf="email?.errors?.['required']">Email is required</span>
+          <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="accountType">Account Type *</label>
+        <select
+          id="accountType"
+          formControlName="accountType"
+          class="form-control"
+          [class.is-invalid]="accountType?.invalid && accountType?.touched"
+        >
+          <option value="">Select an account type</option>
+          <option *ngFor="let type of accountTypes" [value]="type.value">{{ type.label }}</option>
+        </select>
+        <div *ngIf="accountType?.invalid && accountType?.touched" class="invalid-feedback">
+          <span *ngIf="accountType?.errors?.['required']">Account type is required</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="balance">Balance (in cents) *</label>
+        <input
+          type="number"
+          id="balance"
+          formControlName="balance"
+          class="form-control"
+          [class.is-invalid]="balance?.invalid && balance?.touched"
+          placeholder="Enter balance"
+          min="0"
+        >
+        <div *ngIf="balance?.invalid && balance?.touched" class="invalid-feedback">
+          <span *ngIf="balance?.errors?.['required']">Balance is required</span>
+          <span *ngIf="balance?.errors?.['min']">Balance cannot be negative</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="clientForm.invalid || loading">
+          {{ isEditMode ? 'Update Client' : 'Create Client' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

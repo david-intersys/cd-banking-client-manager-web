@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="header">
+    <h1>Client Management</h1>
+    <a routerLink="/create" class="btn btn-primary">+ New Client</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading clients...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+    <button (click)="loadClients()" class="btn btn-secondary">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="table-container">
+    <div *ngIf="clients.length === 0" class="no-data">
+      <p>No clients found. <a routerLink="/create">Create your first client</a></p>
+    </div>
+
+    <table *ngIf="clients.length > 0" class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Account Type</th>
+          <th>Balance</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of clients">
+          <td>{{ client.id }}</td>
+          <td>{{ client.name }}</td>
+          <td>{{ client.email }}</td>
+          <td>
+            <span class="badge" [ngClass]="'badge-' + client.accountType.toLowerCase()">
+              {{ client.accountType === 'SAVINGS' ? 'Savings' : 'Checking' }}
+            </span>
+          </td>
+          <td>${{ client.balance }}</td>
+          <td class="actions">
+            <a [routerLink]="['/detail', client.id]" class="btn btn-info btn-sm">View</a>
+            <a [routerLink]="['/edit', client.id]" class="btn btn-warning btn-sm">Edit</a>
+            <button (click)="deleteClient(client.id)" class="btn btn-danger btn-sm">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
